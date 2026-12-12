@@ -18,7 +18,7 @@ hailo-detect (here)          homelab-infra
 
 ## Target hardware
 
-`ml.k8s.internal` (192.168.30.101), a Raspberry Pi 5 / 8GB with an
+`ml.k8s.internal`, a Raspberry Pi 5 / 8GB with an
 **M.2 Hailo-8** — the 26 TOPS part, not the 8L:
 
 ```
