@@ -306,16 +306,17 @@ then build and push `registry.jordanthomas.site/hailo-detect:<short-sha>`. No
 `:latest` and no branch tag — `policy/workloads.rego` in homelab-infra rejects
 both, and a floating tag leaves Argo nothing to roll back to.
 
-The workflow needs two things from outside this repo:
+The workflow needs one thing from outside this repo:
 
-1. **Access to the biwbass org-wide ARC scale set**, `apps/arc-runners-org/`
-   in homelab-infra, whose `runnerScaleSetName: biwbass` is the `runs-on:`
-   label here. It runs `dind` and pins runners to worker nodes, so the image
-   build never lands on the control plane. This repo has to be granted access
-   in the org's "Raspberry Pi" runner group, or jobs queue forever.
-2. **`REGISTRY_USERNAME` / `REGISTRY_PASSWORD`** org secrets scoped to this
-   repo — the zot htpasswd account from `apps/registry/README.md`. Pull is
-   anonymous; only the push needs them.
+- **Access to the biwbass org-wide ARC scale set**, `apps/arc-runners-org/`
+  in homelab-infra, whose `runnerScaleSetName: biwbass` is the `runs-on:`
+  label here. It runs `dind` and pins runners to worker nodes, so the image
+  build never lands on the control plane. This repo has to be granted access
+  in the org's "Raspberry Pi" runner group, or jobs queue forever.
+
+The push needs no stored credential: the registry accepts the job's GitHub OIDC
+token (`apps/registry/README.md` in homelab-infra). Tags can't be overwritten,
+so use "Re-run failed jobs" rather than "Re-run all jobs".
 
 Locally, on an arm64 machine:
 
